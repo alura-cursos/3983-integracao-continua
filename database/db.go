@@ -28,5 +28,8 @@ func ConectaComBancoDeDados() {
 		log.Panic("Erro ao conectar com banco de dados")
 	}
 
-	DB.AutoMigrate(&models.Aluno{})
+	err := DB.AutoMigrate(&models.Aluno{})
+	if err != nil {
+		log.Fatal("Erro ao executar migrações")
+	}
 }
