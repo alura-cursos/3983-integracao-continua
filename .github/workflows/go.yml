@@ -9,23 +9,26 @@ on:
   pull_request:
     branches: [ "main" ]
 
-ci:
 
-  build:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
+jobs:
 
-    - name: Set up Go
-      uses: actions/setup-go@v4
-      with:
+  ci:
+
+    build:
+      runs-on: ubuntu-latest
+      steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
         go-version: '1.22'
 
-    - name: Inicia banco
-      run: docker compose up -d postgres
+      - name: Inicia banco
+        run: docker compose up -d postgres
 
-    - name: Lint
-      run: docker run --rm -itv $(CURDIR):/app -w /app golangci/golangci-lint golangci-lint run controllers/ database/ models/ routes/
+      - name: Lint
+        run: docker run --rm -itv $(pwd):/app -w /app golangci/golangci-lint golangci-lint run controllers/ database/ models/ routes/
       
-    - name: Test
-      run: go test -v main_test.go
+      - name: Test
+        run: go test -v main_test.go
