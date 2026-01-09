@@ -5,10 +5,13 @@ import (
 	"github.com/guilhermeonrails/api-go-gin/controllers"
 )
 
-func HandleRequest() {
+// Agora HandleRequest recebe o endereço como parâmetro
+func HandleRequest(addr string) {
 	r := gin.Default()
 	r.LoadHTMLGlob("templates/*")
 	r.Static("/assets", "./assets")
+
+	// Rotas
 	r.GET("/:nome", controllers.Saudacoes)
 	r.GET("/alunos", controllers.TodosAlunos)
 	r.GET("/alunos/:id", controllers.BuscarAlunoPorID)
@@ -19,5 +22,7 @@ func HandleRequest() {
 	r.GET("/alunos/", controllers.BuscaAlunoPorCPF)
 	r.GET("/index", controllers.ExibePaginaIndex)
 	r.NoRoute(controllers.RotaNaoEncontrada)
-	_ = r.Run()
+
+	// Faz o bind em todas as interfaces
+	_ = r.Run("0.0.0.0:8080")
 }

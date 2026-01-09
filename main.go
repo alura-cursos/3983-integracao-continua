@@ -6,6 +6,9 @@ import (
 )
 
 func main() {
+	// Conecta ao banco de dados
 	database.ConectaComBancoDeDados()
-	routes.HandleRequest()
+
+	// Inicia o servidor escutando em todas as interfaces
+	routes.HandleRequest("0.0.0.0:8080")
 }
