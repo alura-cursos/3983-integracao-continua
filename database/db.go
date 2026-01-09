@@ -3,6 +3,7 @@ package database
 import (
 	"log"
 	"os"
+
 	"github.com/guilhermeonrails/api-go-gin/models"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -13,6 +14,7 @@ var (
 	err error
 )
 
+// Alterações realizadas (deixar as variáveis de conexão dinâmicas)
 func ConectaComBancoDeDados() {
 	endereco := os.Getenv("DB_HOST")
 	usuario := os.Getenv("DB_USER")
